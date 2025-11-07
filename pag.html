@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale-1.0">
+    <title>Checkout Seguro</title>
+    <!-- Carrega o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define a fonte Inter como padrão */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Importa a fonte Inter do Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        /* Estilo para a mensagem de feedback "Copiado!" */
+        .copied-feedback {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #10b981; /* emerald-500 */
+            color: white;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.3s ease, top 0.3s ease;
+            pointer-events: none;
+        }
+        .copied-feedback.show {
+            opacity: 1;
+            top: -36px;
+        }
+    </style>
+    <!-- Microsoft Clarity Tracking Code -->
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "u2h3wy28qz");
+    </script>
+</head>
+<body class="bg-gray-100 antialiased">
+
+    <div class="w-full max-w-6xl mx-auto p-4 md:p-8">
+        <!-- Cabeçalho Simples -->
+        <header class="text-center mb-8 py-4">
+            <!-- <h1 class="text-4xl font-bold text-gray-800 tracking-tight">Finalize sua Compra</h1> -->
+            <!-- <p class="text-lg text-gray-500 mt-2">Seguro e rápido. Estamos quase lá!</p> -->
+            
+            <!-- Novo "Logo" como Texto -->
+            <h1 class="text-3xl md:text-4xl font-bold text-blue-900 tracking-tight">
+                Curso Método Australiano 2.0
+            </h1>
+        </header>
+
+        <!-- Seção de Benefícios (MOVIDA PARA CIMA) -->
+        <div class="max-w-4xl mx-auto mb-8 p-8 bg-white rounded-2xl shadow-lg"> <!-- Margem superior removida e 'mb-8' adicionada -->
+            <h3 class="text-2xl md:text-3xl font-semibold text-gray-800 text-center mb-8">O que você vai receber:</h3>
+            <ul class="space-y-6">
+                <!-- Item 1 -->
+                <li class="flex items-start space-x-3">
+                    <div class="flex-shrink-0">
+                        <!-- Ícone Check -->
+                        <svg class="w-7 h-7 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-gray-800">Acesso Imediato</h4>
+                        <p class="text-gray-600 mt-1">Você recebe seu acesso via e-mail em até 1 minuto após a confirmação do PIX.</p>
+                    </div>
+                </li>
+                <!-- Item 2 -->
+                <li class="flex items-start space-x-3">
+                    <div class="flex-shrink-0">
+                        <!-- Ícone Check -->
+                        <svg class="w-7 h-7 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-gray-800">Curso Completo</h4>
+                        <p class="text-gray-600 mt-1">O curso tem vídeo-aulas, PDFs, técnicas de aprendizado acelerado utilizado por artistas famosos para aprender inglês em até 8 semanas.</p>
+                    </div>
+                </li>
+                <!-- Item 3 -->
+                <li class="flex items-start space-x-3">
+                    <div class="flex-shrink-0">
+                        <!-- Ícone Check -->
+                        <svg class="w-7 h-7 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-gray-800">Testado e Aprovado.</h4>
+                        <p class="text-gray-600 mt-1">Mais de 1245 alunos já testaram o Método Australiano e conseguiram alcançar a fluência em tempo recorde.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Resumo do Pedido (Mobile - Acordeão) -->
+        <div class="lg:hidden mb-6">
+            <button id="toggle-summary-btn" class="w-full bg-white p-4 rounded-lg shadow-md flex justify-between items-center">
+                <span class="flex items-center space-x-2 text-emerald-600 font-semibold">
+                    <!-- Ícone Carrinho -->
+                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c.126 0 .242.02.356.058a2.25 2.25 0 0 1 1.94 2.11L21 17.25M7.5 14.25l-2.819-9.332A.875.875 0 0 1 5.565 4h12.87a.875.875 0 0 1 .848.54l-2.26 6.784M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+                    </svg>
+                    <span>Ver Resumo do Pedido</span>
+                </span>
+                <span id="summary-total-mobile" class="font-bold text-gray-800">R$ 97,00</span>
+            </button>
+            <div id="summary-content-mobile" class="bg-white p-6 rounded-b-lg shadow-md -mt-1 border-t">
+                <!-- Conteúdo do Resumo (será preenchido pelo JS) -->
+            </div>
+        </div>
+
+        <!-- Layout Principal (Formulário + Resumo Desktop) -->
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden lg:grid lg:grid-cols-12">
+
+            <!-- Coluna Principal (Formulários) -->
+            <div class="lg:col-span-7 p-8 md:p-12">
+                
+                <!-- Erro -->
+                <div id="error-message" class="hidden bg-red-100 border border-red-400 text-red-700 px-5 py-4 rounded-lg mb-6" role="alert">
+                    <span class="block sm:inline">Por favor, preencha todos os campos corretamente.</span>
+                </div>
+
+                <!-- Passo 1: Cadastro -->
+                <div id="step-1">
+                    <div class="mb-8">
+                        <div class="flex items-center mb-4">
+                            <div class="flex items-center">
+                                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-700 text-white flex items-center justify-center text-sm font-bold shadow">1</div>
+                                <span class="ml-3 text-base font-semibold text-emerald-700">Cadastro</span>
+                            </div>
+                            <div class="flex-1 h-1 mx-3 bg-gradient-to-r from-emerald-500 via-emerald-400 to-emerald-300 rounded"></div>
+                            <div class="flex items-center">
+                                <div class="w-9 h-9 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center text-sm font-bold shadow-inner">2</div>
+                                <span class="ml-3 text-base text-gray-400">Pagamento</span>
+                            </div>
+                        </div>
+                        <h2 class="text-2xl font-semibold text-gray-800 mt-1">Cadastre os dados para receber seu acesso:</h2>
+                    </div>
+
+                    <form id="form-step-1" class="space-y-5">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Nome Completo</label>
+                            <input type="text" id="name" name="name" class="w-full px-4 py-4 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 focus:bg-white transition-colors" placeholder="Seu nome" required>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">E-mail</label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-4 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 focus:bg-white transition-colors" placeholder="voce@exemplo.com" required>
+                        </div>
+                        <div>
+                            <label for="whatsapp" class="block text-sm font-medium text-gray-700 mb-2">WhatsApp</label>
+                            <input type="tel" id="whatsapp" name="whatsapp" maxlength="11" pattern="\d{11}" inputmode="numeric" class="w-full px-4 py-4 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 focus:bg-white transition-colors" placeholder="(00) 90000-00000" required>
+                        </div>
+                        <button type="submit" id="continue-btn" class="w-full flex justify-center items-center space-x-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg py-4 px-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5">
+                            <span>Continuar</span>
+                            <!-- Ícone Seta -->
+                            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                            </svg>
+                        </button>
+                        <div class="flex items-center justify-center space-x-3 text-gray-600 mt-4">
+                            <!-- Ícone de Cadeado SVG -->
+                            <svg class="w-6 h-6 text-emerald-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 0 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+                            </svg>
+                            <span class="text-sm font-medium">Pagamento 100% Seguro</span>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Passo 2: Pagamento (PIX) -->
+                <div id="step-2" class="hidden">
+                    <div class="mb-8">
+                        <div class="flex items-center mb-2">
+                            <div class="flex items-center">
+                                <div class="w-9 h-9 rounded-full bg-emerald-300 text-white flex items-center justify-center text-sm font-bold shadow">1</div>
+                                <span class="ml-3 text-base text-gray-400">Cadastro</span>
+                            </div>
+                            <div class="flex-1 h-1 mx-3 bg-gradient-to-r from-emerald-500 via-emerald-400 to-emerald-300 rounded"></div>
+                            <div class="flex items-center">
+                                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-700 text-white flex items-center justify-center text-sm font-bold shadow">2</div>
+                                <span class="ml-3 text-base font-semibold text-emerald-700">Pagamento</span>
+                            </div>
+                        </div>
+                        <h2 class="text-3xl font-semibold text-gray-800 mt-1">Pague com PIX</h2>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button id="back-btn" class="absolute top-8 left-8 text-sm font-medium text-emerald-600 hover:underline flex items-center space-x-1">
+                            <!-- Ícone Seta Voltar -->
+                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+                            </svg>
+                            <span>Voltar</span>
+                        </button>
+
+                        <p class="text-gray-600 mb-6 text-base">Aponte a câmera do seu celular para o QR Code abaixo.</p>
+                        
+                        <!-- Placeholder do QR Code -->
+                        <div class="relative inline-block">
+                             <img src="https://i.postimg.cc/c1hQ9hF7/qrcode.jpg" alt="Logo do Curso Método Australiano 2.0" class="w-64 h-64 md:w-72 md:h-72 mx-auto rounded-lg shadow-md ring-8 ring-gray-100">
+                        </div>
+                        
+                        <p class="mt-6 text-sm font-medium text-gray-700">Validade do código: <span class="font-bold text-red-600 text-base">10:00</span></p>
+
+                        <p class="text-gray-800 my-6 text-lg font-semibold">...ou copie o código abaixo:</p>
+
+                        <div class="relative">
+                            <label class="block text-sm font-medium text-gray-700 mb-2 sr-only">PIX Copia e Cola</label>
+                            <textarea id="pix-code" rows="3" class="w-full bg-gray-100 p-4 rounded-lg text-sm text-gray-800 break-all cursor-not-allowed border border-gray-300" readonly>00020101021126860014br.gov.bcb.pix0136622c7c64-e27e-4d08-85a8-e7eeeb0c7caa0224Curso Metodo Australiano520400005303986540597.005802BR591634918842 AZEVEDO6010BANANEIRAS62070503***6304D3C3</textarea>
+                            
+                            <button id="copy-pix-btn" class="relative w-full mt-4 flex justify-center items-center space-x-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5">
+                                <!-- Ícone Copiar -->
+                                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a2.25 2.25 0 0 1-2.25 2.25h-1.5a2.25 2.25 0 0 1-2.25-2.25v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184" />
+                                </svg>
+                                <span id="copy-btn-text">Copiar Código PIX</span>
+                                <span id="copied-feedback" class="copied-feedback">Copiado!</span>
+                            </button>
+                        </div>
+
+                        <!-- Card de Garantia 30 Dias -->
+                        <div class="mt-8 p-5 bg-white border-2 border-emerald-600 rounded-lg shadow-md flex items-start space-x-4">
+                            <!-- Ícone de escudo -->
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-12 h-12 text-emerald-600 flex-shrink-0">
+                              <path fill-rule="evenodd" d="M11.484 1.21a.75.75 0 01.532 0l8.25 3.25a.75.75 0 01.484.704v6.66c0 5.052-3.581 10.122-8.716 11.869a.75.75 0 01-.484 0C6.415 21.946 2.834 16.876 2.834 11.824V5.164a.75.75 0 01.484-.704l8.166-3.25zM16.28 9.28a.75.75 0 10-1.06-1.06L10.97 12.47l-1.69-1.69a.75.75 0 10-1.06 1.06l2.22 2.22a.75.75 0 001.06 0l4.78-4.78z" clip-rule="evenodd" />
+                            </svg>
+                            <div>
+                                <h3 class="text-lg font-bold text-emerald-700">Garantia Incondicional de 30 Dias</h3>
+                                <p class="text-sm text-gray-700 mt-1">Se por qualquer motivo dentro de 30 dias você não ficar satisfeito com o curso, devolvemos 100% do seu investimento.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna da Barra Lateral (Resumo) -->
+            <div class="hidden lg:block lg:col-span-5 bg-zinc-50 border-l border-gray-200">
+                <div id="summary-content-desktop" class="p-10 sticky top-10">
+                    <!-- Conteúdo do Resumo (preenchido abaixo) -->
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Seção de Benefícios (Nova) -->
+        <!-- ESTA SEÇÃO FOI MOVIDA PARA CIMA -->
+
+        <!-- Footer -->
+        <footer class="text-center mt-12 lg:mt-16 text-sm text-gray-500">
+            <p>&copy; 2025 ActusPay. Todos os direitos reservados.</p>
+            
+        </footer>
+
+    </div>
+
+    <script>
+        // Conteúdo do Resumo (HTML)
+        const summaryHTML = `
+            <h3 class="text-2xl font-semibold text-gray-800 border-b border-gray-300 pb-4 mb-6">Resumo do Pedido</h3>
+            
+            <div class="flex items-center space-x-4 mb-6">
+                <img src="https://yt3.googleusercontent.com/lwO2fref5fVfAV5ZmWUKrl87MnZ694ChNZtb3LCVoQslxDVWPHRbLzOmDOis2ATEz9YGJ2JJ=s900-c-k-c0x00ffffff-no-rj" alt="Logo do Curso Método Australiano 2.0" class="w-20 h-20 rounded-lg object-cover shadow-md flex-shrink-0">
+                <div>
+                    <h4 class="font-semibold text-gray-800">Curso Método Australiano 2.0</h4>
+                    <p class="text-sm text-gray-500">Acesso vitalício</p>
+                </div>
+            </div>
+
+            <div class="space-y-3 py-6 border-t border-gray-300">
+                <div class="flex justify-between text-gray-600">
+                    <span>Subtotal</span>
+                    <span class="font-medium">R$ 197,00</span>
+                </div>
+                <div class="flex justify-between text-emerald-600">
+                    <span class="font-medium">Cupom BLACKFRIDAY</span>
+                    <span class="font-medium">- R$ 100,00</span>
+                </div>
+                <div class="flex justify-between text-2xl font-bold text-gray-900 mt-2">
+                    <span>Total</span>
+                    <span>R$ 97,00</span>
+                </div>
+            </div>
+
+            <!-- Depoimento -->
+            <div class="mt-6 pt-6 border-t border-gray-300">
+                <div class="flex items-center mb-2 space-x-0.5">
+                    <!-- Estrela 1 -->
+                    <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                    <!-- Estrela 2 -->
+                    <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                    <!-- Estrela 3 -->
+                    <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                    <!-- Estrela 4 -->
+                    <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                    <!-- Estrela 5 -->
+                    <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                </div>
+                <p class="text-sm text-gray-700 italic mb-3">"Comprei o Curso Método Australiano mês passado e já consigo ver que estou evoluindo no meu inglês, eu até já consigo conversar o essencial no dia a dia normalmente em inglês, recomendo muito esse curso"</p>
+                <p class="text-sm font-semibold text-gray-900">Luciana Carvalho</p>
+                <p class="text-xs text-gray-500">Campinas, SP</p>
+            </div>
+
+
+        `;
+
+        // Elementos da UI
+        const step1 = document.getElementById('step-1');
+        const step2 = document.getElementById('step-2');
+        const formStep1 = document.getElementById('form-step-1');
+        const continueBtn = document.getElementById('continue-btn');
+        const backBtn = document.getElementById('back-btn');
+        const copyPixBtn = document.getElementById('copy-pix-btn');
+        const errorMessage = document.getElementById('error-message');
+
+        // Resumo (Mobile)
+        const toggleSummaryBtn = document.getElementById('toggle-summary-btn');
+        const summaryContentMobile = document.getElementById('summary-content-mobile');
+
+        // Resumo (Desktop)
+        const summaryContentDesktop = document.getElementById('summary-content-desktop');
+        
+        // Preenche os resumos
+        summaryContentMobile.innerHTML = summaryHTML;
+        summaryContentDesktop.innerHTML = summaryHTML;
+
+
+        // Função para navegar entre os passos
+        function goToStep(stepNumber) {
+            if (stepNumber === 1) {
+                step1.classList.remove('hidden');
+                step2.classList.add('hidden');
+            } else if (stepNumber === 2) {
+                step1.classList.add('hidden');
+                step2.classList.remove('hidden');
+                window.scrollTo(0, 0); // Rola para o topo
+            }
+        }
+
+        // Validação do Formulário (Passo 1)
+        function validateStep1() {
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const whatsapp = document.getElementById('whatsapp');
+            let isValid = true;
+
+            // Remove formatação do WhatsApp para checagem (mantém apenas números)
+            const whatsappDigits = whatsapp.value.replace(/\D/g, '');
+
+            // Expressões regulares para validação
+            const nameRegex = /^[A-Za-zÀ-ÖØ-öø-ÿ]{2,}(?: [A-Za-zÀ-ÖØ-öø-ÿ]{2,})+$/; // Pelo menos 2 nomes com 2+ letras
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/; // Formato de e-mail simples porém robusto
+
+            // Reseta todos os erros
+            [name, email, whatsapp].forEach(input => {
+                input.classList.remove('border-red-500', 'focus:ring-red-500');
+            });
+            errorMessage.classList.add('hidden');
+
+            // Validação de Nome (obrigatório e deve conter nome e sobrenome)
+            if (!name.value || !nameRegex.test(name.value.trim())) {
+                name.classList.add('border-red-500', 'focus:ring-red-500');
+                isValid = false;
+            }
+
+            // Validação de Email
+            if (!email.value || !emailRegex.test(email.value.trim())) {
+                email.classList.add('border-red-500', 'focus:ring-red-500');
+                isValid = false;
+            }
+
+            // Validação de WhatsApp (somente números e exatamente 11 dígitos)
+            if (!whatsappDigits || whatsappDigits.length !== 11) {
+                whatsapp.classList.add('border-red-500', 'focus:ring-red-500');
+                isValid = false;
+            }
+
+            if (!isValid) {
+                errorMessage.classList.remove('hidden');
+                window.scrollTo({top:0, behavior:'smooth'});
+            }
+
+            return isValid;
+        }
+
+        // Event Listeners
+        formStep1.addEventListener('submit', (e) => {
+            e.preventDefault(); // Impede o envio real do formulário
+            if (validateStep1()) {
+                const nameVal = document.getElementById('name').value.trim();
+                const emailVal = document.getElementById('email').value.trim();
+                const whatsappVal = document.getElementById('whatsapp').value.trim();
+
+                // Envia os dados para o backend salvar no CSV
+                fetch('save.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ name: nameVal, email: emailVal, whatsapp: whatsappVal })
+                })
+                .then(res => res.json())
+                .then(response => {
+                    if (response.status === 'success') {
+                        goToStep(2);
+                    } else {
+                        alert('Erro ao salvar dados: ' + response.message);
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    alert('Falha ao enviar dados. Tente novamente.');
+                });
+            }
+        });
+
+        backBtn.addEventListener('click', () => {
+            goToStep(1);
+        });
+
+
+
+        // Função para copiar o código PIX
+        copyPixBtn.addEventListener('click', () => {
+            const pixCode = document.getElementById('pix-code').value;
+            const feedbackEl = document.getElementById('copied-feedback');
+            const btnText = document.getElementById('copy-btn-text');
+
+            // Método de fallback para copiar
+            try {
+                const tempTextArea = document.createElement('textarea');
+                tempTextArea.value = pixCode;
+                tempTextArea.style.position = 'absolute';
+                tempTextArea.style.left = '-9999px';
+                document.body.appendChild(tempTextArea);
+                tempTextArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempTextArea);
+
+                // Feedback visual
+                copyPixBtn.classList.replace('bg-emerald-600', 'bg-emerald-700');
+                btnText.textContent = 'Copiado!';
+                feedbackEl.classList.add('show');
+                
+                setTimeout(() => {
+                    btnText.textContent = 'Copiar Código PIX';
+                    feedbackEl.classList.remove('show');
+                    copyPixBtn.classList.replace('bg-emerald-700', 'bg-emerald-600');
+                }, 2000);
+
+            } catch (err) {
+                console.error('Falha ao copiar o código: ', err);
+                btnText.textContent = 'Erro ao copiar';
+                setTimeout(() => {
+                    btnText.textContent = 'Copiar Código PIX';
+                }, 2000);
+            }
+        });
+
+
+
+        // Inicializa no Passo 1
+        document.addEventListener('DOMContentLoaded', () => {
+            goToStep(1);
+            setCustomValidationMessages();
+        });
+
+        // -------- Mensagens de validação personalizadas em português --------
+        function setCustomValidationMessages() {
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const whatsappInput = document.getElementById('whatsapp');
+        
+            // Nome
+            nameInput.addEventListener('invalid', function () {
+                if (nameInput.validity.valueMissing) {
+                    nameInput.setCustomValidity('Por favor, preencha seu nome completo.');
+                } else {
+                    nameInput.setCustomValidity('Informe um nome válido.');
+                }
+            });
+            nameInput.addEventListener('input', () => nameInput.setCustomValidity(''));
+        
+            // Email
+            emailInput.addEventListener('invalid', function () {
+                if (emailInput.validity.valueMissing) {
+                    emailInput.setCustomValidity('Por favor, informe seu e-mail.');
+                } else {
+                    emailInput.setCustomValidity('Digite um e-mail válido.');
+                }
+            });
+            emailInput.addEventListener('input', () => emailInput.setCustomValidity(''));
+        
+            // WhatsApp
+            whatsappInput.addEventListener('invalid', function () {
+                if (whatsappInput.validity.valueMissing) {
+                    whatsappInput.setCustomValidity('Por favor, informe seu número de WhatsApp.');
+                } else {
+                    whatsappInput.setCustomValidity('Digite um número de WhatsApp válido (11 dígitos).');
+                }
+            });
+            whatsappInput.addEventListener('input', () => whatsappInput.setCustomValidity(''));
+        }
+        // --------------------------------------------------------------------
+
+    </script>
+
+
+</html>
